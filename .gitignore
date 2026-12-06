@@ -23,12 +23,21 @@
 # misc
 .DS_Store
 *.pem
+.civicsignal-demo-db.json
+.civicsignal-demo-uploads/
 
 # debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+
+# supabase local cli temp cache
+supabase/.temp/
+
+# intermediate presentation build artifacts
+presentation/ppt_project/
+presentation/screenshots/
 
 # env files (can opt-in for committing if needed)
 .env*

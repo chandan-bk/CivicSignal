@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CivicSignal
 
-## Getting Started
+**Turning citizen signals into smarter civic action.**
 
-First, run the development server:
+CivicSignal is an AI-powered civic intelligence and urban issue management platform built with Next.js (App Router), TypeScript, Tailwind CSS, Supabase (PostgreSQL, Auth, Storage, RLS), Google Gemini AI, Leaflet / OpenStreetMap, and Recharts.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+**Core Operational Pipeline:** `Report → Understand → Prioritize → Route → Resolve`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Key Capabilities
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Citizen Portal (`/citizen`, `/citizen/report`)
+- Register and sign in securely via Supabase Auth (or test immediately in Local Demo Store mode).
+- 4-step guided issue reporting: photo evidence upload (JPEG/PNG/WebP ≤ 5 MB), browser GPS or interactive OpenStreetMap pin selection, category selection, and description.
+- Automatic tracking ID generation (`CS-2026-XXXX`).
+- Real-time status timeline, department routing visibility, and notification alerts.
+- Fault-tolerant submission: reports succeed even when Gemini AI is unavailable (`AI Pending`).
 
-## Learn More
+### Authority Command Center (`/dashboard`, `/complaints`, `/map`, `/analytics`, `/departments`)
+- Role-protected access (`administrator` and `department_officer` only).
+- Live metrics computed from database records (total, open, critical, resolved, average resolution time, pending duplicates).
+- Google Gemini multimodal assessment with confidence, explicit uncertainty notes, explainable severity breakdown (0–100), and manual authority override with audit logging.
+- Intelligent duplicate detection combining Haversine distance, category compatibility, text similarity, and time proximity—with human confirmation/dismissal controls.
+- Clustered OpenStreetMap geospatial view with severity markers, hotspot overlays, and multi-axis filters.
+- Recharts analytics for 7-day submission/resolution trends, priority tiers, categories, and department workload.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Quick Start (Local Development)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-## Deploy on Vercel
+2. Configure environment variables:
+   ```bash
+   cp .env.example .env.local
+   ```
+   Fill in your Supabase project keys and `GEMINI_API_KEY`.
+   > **Note:** If credentials are omitted, CivicSignal runs safely in **Local Demo Store** mode with clearly labeled `Sample Data` records so you can test all Citizen and Authority flows immediately.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. Run Supabase migrations (when connecting live Supabase):
+   Execute in order in your Supabase SQL Editor:
+   - `supabase/migrations/001_initial_schema.sql`
+   - `supabase/migrations/002_rls_policies.sql`
+   - `supabase/migrations/003_storage_and_triggers.sql`
+   - `supabase/seed.sql`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
+   Visit `http://localhost:3000` (and `/setup` for live credential diagnostics).
+
+---
+
+## Documentation
+- [Architecture Overview](docs/ARCHITECTURE.md)
+- [Database Schema & RLS](docs/DATABASE.md)
+- [Development Progress](docs/DEVELOPMENT.md)
